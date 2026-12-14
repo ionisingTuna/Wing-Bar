@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Wing Bar",
+  "version": "0.1.0",
+  "description": "An on-device estimate of the left–right political leaning expressed in English page text.",
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["leaning.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}
