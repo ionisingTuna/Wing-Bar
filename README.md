@@ -2,6 +2,8 @@
 
 Wing Bar is a Chrome extension that shows a rough left–right reading of the political positions expressed in a page's main text. The marker moves along a bar at the top of the page. Click **i** to see the policy signals it found, or **×** to hide it until the next full page load.
 
+![Screenshot](docs/screenshot.png)
+
 ## Install in desktop Chrome
 
 1. Download this repository using **Code → Download ZIP**, then unzip it.
@@ -21,3 +23,7 @@ Wing Bar is a Chrome extension that shows a rough left–right reading of the po
 ```sh
 node --test leaning.test.cjs
 ```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
