@@ -27,3 +27,25 @@ node --test leaning.test.cjs
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Code architecture
+
+```mermaid
+flowchart TD
+    Manifest["Chrome Manifest V3"] --> Content["content.js: read visible page text"]
+    Content --> Rules["leaning.js: apply local policy-signal rules"]
+    Rules --> Content
+    Content --> Overlay["In-page bar and signal details"]
+    Tests["leaning.test.cjs"] --> Rules
+```
+
+## Setup
+
+```mermaid
+flowchart TD
+    Repo["Download and extract the repository"] --> Chrome["Open chrome://extensions in desktop Chrome"]
+    Chrome --> Unpacked["Enable Developer mode and load the folder unpacked"]
+    Unpacked --> TestPage["Reload an ordinary web page"]
+    Repo --> TestRules["Optional: node --test leaning.test.cjs"]
+```
