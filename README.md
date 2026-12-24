@@ -1,6 +1,8 @@
 # Wing Bar
 
-[Watch the 8 second promo](promo/promo.mp4)
+https://github.com/user-attachments/assets/326f98da-8509-459b-be1f-2339151b0e3e
+
+[Open the MP4](promo/promo.mp4)
 
 Wing Bar is a Chrome extension that shows a rough left–right reading of the political positions expressed in a page's main text. The marker moves along a bar at the top of the page. Click **i** to see the policy signals it found, or **×** to hide it until the next full page load.
 
