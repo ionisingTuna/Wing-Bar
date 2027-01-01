@@ -24,3 +24,23 @@ test('topics, party names, questions, quotes, attribution and negation do not co
   const counter = "We shouldn't raise taxes on the wealthy or expand universal healthcare. Should we cut corporate taxes or reduce business regulations?";
   for (const sample of [headlines, reported, counter]) assert.equal(analyse(sample).score, null);
 });
+
+
+test('expanded policy set: housing, transport, guns, schools and borders', () => {
+  const housing = 'We should introduce rent controls. We must fund public transit.';
+  const schools = 'We should expand school choice. We must increase defence spending.';
+  assert.equal(analyse(housing, 'en-GB').label, 'Leans left');
+  assert.equal(analyse(schools, 'en-US').label, 'Leans right');
+  assert.ok(analyse(housing).signals.includes('Left: Rent controls'));
+  assert.ok(analyse(schools).signals.includes('Right: School choice'));
+  assert.ok(analyse('We should pass stricter gun control. We must introduce rent controls.').signals.includes('Left: Gun control'));
+  assert.ok(analyse('We should build the border wall. We must require voter id.').signals.includes('Right: Border security'));
+});
+test('new cues still ignore negation, questions and attribution', () => {
+  assert.equal(analyse("We shouldn't introduce rent controls or fund public transit.").score, null);
+  assert.equal(analyse('Should we expand school choice or increase defence spending?').score, null);
+  assert.equal(analyse('The mayor said we should introduce rent controls and fund public transit.').score, null);
+});
+test('a single new cue alone is not enough for a marker', () => {
+  assert.equal(analyse('We should introduce rent controls.').score, null);
+});

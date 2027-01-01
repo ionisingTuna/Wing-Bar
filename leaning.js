@@ -18,7 +18,27 @@
     [1, 'Immigration restrictions', /\b(?:restrict|limit|reduce|curb|cut)\s+(?:legal |net )?immigration\b|\b(?:adopt|introduce|carry out|support|impose|expand)\s+(?:a\s+)?mass deportations?\b/],
     [1, 'Abortion restrictions', /\b(?:ban|restrict|criminali[sz]e)\s+(?:access to\s+)?abortion\b/],
     [1, 'Fewer gun restrictions', /\b(?:repeal|remove|relax|loosen|oppose)\s+(?:the\s+|existing\s+)?(?:gun control laws|gun restrictions|firearms regulations)\b/],
-    [1, 'Weaker labour protections', /\b(?:repeal|weaken|end|abolish|restrict)\s+(?:the\s+)?(?:minimum wage|collective bargaining(?: rights)?|union rights|labou?r protections)\b/]
+    [1, 'Weaker labour protections', /\b(?:repeal|weaken|end|abolish|restrict)\s+(?:the\s+)?(?:minimum wage|collective bargaining(?: rights)?|union rights|labou?r protections)\b/],
+    [-1, 'Rent controls', /\b(?:introduce|expand|strengthen|support|enact)\s+(?:the\s+)?(?:rent control|rent controls|rent caps|rent stabilisation|rent stabilization)\b/],
+    [-1, 'Public childcare', /\b(?:fund|expand|provide|guarantee)\s+(?:universal\s+)?(?:childcare|child care|pre-k|preschool)\b/],
+    [-1, 'Student debt relief', /\b(?:cancel|forgive|relieve|write off)\s+(?:student (?:loan )?debt|student loans)\b/],
+    [-1, 'Public transport investment', /\b(?:fund|expand|invest in)\s+(?:public (?:transit|transport)|high-speed rail|passenger rail|bus networks)\b/],
+    [-1, 'Gun control', /\b(?:enact|pass|support|strengthen|expand)\s+(?:stricter\s+)?(?:gun control|background checks|assault weapons? bans?|red flag laws?)\b/],
+    [-1, 'LGBTQ+ protections', /\b(?:protect|expand|guarantee|defend|enshrine)\s+(?:lgbtq\+? (?:rights|protections)|same-sex marriage|trans(?:gender)? rights)\b/],
+    [-1, 'Environmental protection', /\b(?:protect|expand|restore|strengthen|enforce)\s+(?:environmental protections|clean water rules|protected lands|wildlife protections|conservation rules)\b/],
+    [-1, 'Police oversight', /\b(?:reform|demilitarise|demilitarize|increase oversight of)\s+(?:the\s+)?(?:police|policing)\b/],
+    [-1, 'Voting access', /\b(?:expand|protect|restore|guarantee)\s+(?:voting rights|access to the ballot|early voting|vote by mail)\b/],
+    [-1, 'Antitrust enforcement', /\b(?:break up|tighten regulation of|enforce antitrust (?:law|rules) against)\s+(?:big tech|monopolies|large corporations)\b/],
+    [1, 'Tax cuts', /\b(?:enact|pass|support|deliver)\s+(?:broad\s+)?tax cuts\b|\b(?:cut|reduce|lower)\s+(?:income taxes|the income tax rate)\b/],
+    [1, 'Energy expansion', /\b(?:expand|approve|support|open up)\s+(?:oil and gas drilling|fracking|new pipelines|coal mining|domestic drilling)\b/],
+    [1, 'Defence spending', /\b(?:increase|boost|expand|raise)\s+(?:defence|defense|military)\s+(?:spending|budget)\b/],
+    [1, 'Border security', /\b(?:build|fund|expand|strengthen)\s+(?:a\s+|the\s+)?(?:border wall|border fence|border security)\b/],
+    [1, 'School choice', /\b(?:expand|support|fund|promote)\s+(?:school choice|charter schools|vouchers for private schools)\b/],
+    [1, 'Welfare work requirements', /\b(?:add|impose|strengthen|expand|tie)\s+(?:work requirements|work conditions for benefits)\b/],
+    [1, 'Voter ID', /\b(?:require|mandate|support|enact)\s+(?:voter id|photo id at the polls|proof of citizenship to vote)\b/],
+    [1, 'Private health insurance', /\b(?:expand|support|encourage|protect)\s+(?:private health insurance|private healthcare|health savings accounts)\b/],
+    [1, 'Spending cuts', /\b(?:cut|reduce|freeze|cap)\s+(?:government spending|public spending|the federal budget|federal spending)\b/],
+    [1, 'Gun rights', /\b(?:protect|defend|expand|restore)\s+(?:second amendment rights|gun rights|concealed carry)\b/]
   ];
   const attributed = /\b(?:said|says|reported|according to|asked|told|called for|argue[ds]?|claimed?|propos(?:ed|es|als?)|announced|promised|pledged|campaigned|voted|quoted|wanted|will|would|could|plan(?:s|ned)? to|panelists?|debate[ds]?)\b/;
   const counter = /\b(?:not|never|oppose[ds]?|reject(?:s|ed)?|wrong to|against|refus(?:e|es|ed) to|(?:can|should|must|do|does|did|is|are|was|were|would|could|have|has)n['’]t)\b/;
@@ -48,3 +68,4 @@
   if (typeof module === 'object' && module.exports) module.exports = { analyse };
   else globalThis.WingBar = Object.freeze({ analyse });
 })();
+
